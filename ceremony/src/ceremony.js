@@ -119,10 +119,12 @@ window.XmasCeremony = (function () {
 
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
-    var o = h > w * 1.05 ? 'port' : 'land';
+    // keep the stage below the curtain's top border (valance + fringe, as sized in styles.css)
+    var top = Math.min(64, Math.max(34, h * 0.065)) + 16, bottom = 6, ah = h - top - bottom;
+    var o = ah > w * 1.05 ? 'port' : 'land';
     L = LAYOUTS[o];
-    scale = Math.min(w / L.W, h / L.H);
-    offX = (w - L.W * scale) / 2; offY = (h - L.H * scale) / 2;
+    scale = Math.min(w / L.W, ah / L.H);
+    offX = (w - L.W * scale) / 2; offY = top + (ah - L.H * scale) / 2;
     stage.style.width = L.W + 'px'; stage.style.height = L.H + 'px';
     stage.style.transform = 'translate(' + offX + 'px,' + offY + 'px) scale(' + scale + ')';
     document.body.setAttribute('data-orient', o);
@@ -634,8 +636,7 @@ window.XmasCeremony = (function () {
     html += sec('Crew', '', [
       ['Directed by', 'Santa Claus'], ['Scores audited by', 'Rudolph'], ['Bell ringing', 'The Elves’ Union'],
       ['Peach polishing', 'Mrs Claus'], ['Fireworks', 'North Pole Fire Brigade'], ['Catering', 'Mulled wine & mince pies']
-    ].concat(M.TRACKS.opening.credit ? [['Opening song', M.TRACKS.opening.credit]] : [])
-      .concat(M.TRACKS.closing.credit ? [['Closing song', M.TRACKS.closing.credit]] : [])
+    ].concat((M.CREDITS || []).map(function (c, i) { return [i ? '' : 'Music', c]; }))
       .map(function (x) { return row(x[0], x[1]); }).join(''));
     html += '<p class="disc">No bells or peaches were harmed in the making of this ceremony.</p>';
     html += '<div class="the-end"><div class="ct">The end</div><div class="cs">See you next Christmas</div><div class="btns"><button type="button" data-act="replay">Watch again</button>' +
@@ -826,7 +827,7 @@ window.XmasCeremony = (function () {
       var st = M.status();
       if (st === 'playing') return;
       if (st === 'unavailable' || ++tries > 3) {
-        toast('The songs can’t play on this page, so you’re hearing the stand-in music. On the scorecard’s own site they play from YouTube.');
+        toast('The songs can’t play here, so you’re hearing the stand-in music.');
         return;
       }
       setTimeout(look, 2500);
