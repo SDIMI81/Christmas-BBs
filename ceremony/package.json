@@ -1,0 +1,11 @@
+{
+  "name": "xmas-bbs-ceremony",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated awards ceremony for the Xmas BBs scorecard: podiums, fireworks, flying fruit and end credits, locked until every juror has voted.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node tools/build.js"
+  },
+  "license": "UNLICENSED"
+}
