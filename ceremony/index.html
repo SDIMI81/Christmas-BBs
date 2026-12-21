@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xmas BBs awards ceremony</title>
+<meta name="claude:search" content="An animated awards ceremony for a Christmas scoring contest. Winners are revealed one by one with a slot-machine reel onto F1-style gold, silver and bronze podiums, with fireworks, confetti and flying peaches and melons, then the full results roll like end-of-movie credits. The show stays locked until every juror has finished voting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<canvas id="fx-back" class="fx" aria-hidden="true"></canvas>
+<div id="theatre" aria-hidden="true"><div class="beam l"></div><div class="beam r"></div><div class="floor"></div></div>
+<div id="viewport"><div id="stage" aria-live="polite"></div></div>
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+<div id="frame" aria-hidden="true"><div class="valance"></div><div class="drape l"></div><div class="drape r"></div></div>
+<div id="curtain" aria-hidden="true"><div class="half l"></div><div class="half r"></div></div>
+<div id="overlay"></div>
+<div id="credits"></div>
+<div id="hud" hidden></div>
+<div id="demo-bar" hidden></div>
+<div id="yt-wrap" aria-hidden="true"><div id="yt"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="src/results.js"></script>
+<script src="src/demo-data.js"></script>
+<script src="src/scorecard.js"></script>
+<script src="src/art.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/music.js"></script>
+<script src="src/fx.js"></script>
+<script src="src/ceremony.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
