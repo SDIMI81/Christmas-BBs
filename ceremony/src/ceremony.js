@@ -119,10 +119,12 @@ window.XmasCeremony = (function () {
 
   function layout() {
     var w = window.innerWidth, h = window.innerHeight;
-    var o = h > w * 1.05 ? 'port' : 'land';
+    // keep the stage below the curtain's top border (valance + fringe, as sized in styles.css)
+    var top = Math.min(64, Math.max(34, h * 0.065)) + 16, bottom = 6, ah = h - top - bottom;
+    var o = ah > w * 1.05 ? 'port' : 'land';
     L = LAYOUTS[o];
-    scale = Math.min(w / L.W, h / L.H);
-    offX = (w - L.W * scale) / 2; offY = (h - L.H * scale) / 2;
+    scale = Math.min(w / L.W, ah / L.H);
+    offX = (w - L.W * scale) / 2; offY = top + (ah - L.H * scale) / 2;
     stage.style.width = L.W + 'px'; stage.style.height = L.H + 'px';
     stage.style.transform = 'translate(' + offX + 'px,' + offY + 'px) scale(' + scale + ')';
     document.body.setAttribute('data-orient', o);
