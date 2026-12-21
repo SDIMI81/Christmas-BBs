@@ -11,11 +11,11 @@ window.XmasMusic = (function () {
   // ---- Settings ----
   // file: path to an .mp3 next to the ceremony page, e.g. 'music/closing.mp3'. Leave '' to use YouTube.
   var TRACKS = {
-    opening: { file: '', youtube: '_qDML_BCju8' },   // opening + BB / BT trophies
-    closing: { file: '', youtube: 'd5GkgVhFeZY' }    // jurors' awards to the end
+    opening: { file: 'music/opening.mp3', youtube: '' },   // opening + BB / BT trophies
+    closing: { file: 'music/closing.mp3', youtube: '' }    // jurors' awards to the end
   };
   // shown in the end credits under "Music"
-  var CREDITS = ['We Are The Champions · Queen', 'Eye of the Tiger · Survivor'];
+  var CREDITS = ['Stavros'];
   var VOLUME = 75, DUCKED = 22;    // ducked = quieter while the drums roll
   // -------------------
 

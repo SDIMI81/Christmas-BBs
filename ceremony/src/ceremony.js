@@ -827,7 +827,7 @@ window.XmasCeremony = (function () {
       var st = M.status();
       if (st === 'playing') return;
       if (st === 'unavailable' || ++tries > 3) {
-        toast('The songs can’t play on this page, so you’re hearing the stand-in music. On the scorecard’s own site they play from YouTube.');
+        toast('The songs can’t play here, so you’re hearing the stand-in music.');
         return;
       }
       setTimeout(look, 2500);
