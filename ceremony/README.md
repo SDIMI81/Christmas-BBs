@@ -9,7 +9,9 @@ An animated awards ceremony for the Christmas Scorecard. It reads the same live 
 5. **Finale.** Big fireworks.
 6. **Final results.** Both calendars' full rankings, the jury standings, everyone's personal 10s and the special awards scroll by like end-of-movie credits.
 
-**Music.** The opening song plays from the start through the BB and BT trophies, then fades into the closing song from the jurors' awards to the end of the credits. Both are YouTube videos (set in `src/music.js`), played the same way as the scorecard's music. The drum rolls and cymbals are synthesized on top, and the song dips while the drums roll. If YouTube can't play (blocked network, or the video's owner doesn't allow embedding), the show uses its own synthesized fanfare and Jingle Bells instead.
+**Music.** The opening song plays from the start through the BB and BT trophies, then fades into the closing song from the jurors' awards to the end of the credits. The drum rolls and cymbals are synthesized on top, and the song dips while the drums roll.
+
+Each song plays from an audio file if one is set, otherwise from YouTube (the same way as the scorecard's music). YouTube may play an ad before a video, and the page can't stop that. To play a song without YouTube, put an `.mp3` in `ceremony/music/` and set its `file` in `src/music.js`, for example `file: 'music/closing.mp3'`. If a song can't play at all, the show uses its own synthesized fanfare and Jingle Bells instead.
 
 The boobies and booties are drawn as golden bells (the scorecard's own 🔔🔔) and peaches, so the page is safe to open anywhere.
 
@@ -52,7 +54,7 @@ src/demo-data.js   scorecard settings (voters, days, rules, categories) + made-u
 src/ceremony.js    the show: scenes, reels, podiums, credits, locked screen, controls
 src/fx.js          canvas effects: snow, fireworks, flying bells and peaches, confetti, champagne
 src/audio.js       synthesized sound effects (and fallback music)
-src/music.js       the two songs (YouTube player): which videos, volume
+src/music.js       the two songs: audio file or YouTube video for each, volume
 src/art.js         SVG artwork: bells, peach, trophy, crown, juror figure, icons
 src/styles.css     theatre styling
 src/main.js        boot: loads the votes, shows the locked screen or the show, re-checks every 30 s
