@@ -11,9 +11,11 @@ window.XmasMusic = (function () {
   // ---- Settings ----
   // file: path to an .mp3 next to the ceremony page, e.g. 'music/closing.mp3'. Leave '' to use YouTube.
   var TRACKS = {
-    opening: { file: '', youtube: '_qDML_BCju8', credit: '' },                     // opening + BB / BT trophies
-    closing: { file: '', youtube: 'd5GkgVhFeZY', credit: 'Written by one of us' }  // jurors' awards to the end
+    opening: { file: '', youtube: '_qDML_BCju8' },   // opening + BB / BT trophies
+    closing: { file: '', youtube: 'd5GkgVhFeZY' }    // jurors' awards to the end
   };
+  // shown in the end credits under "Music"
+  var CREDITS = ['We Are The Champions · Queen', 'Eye of the Tiger · Survivor'];
   var VOLUME = 75, DUCKED = 22;    // ducked = quieter while the drums roll
   // -------------------
 
@@ -169,5 +171,5 @@ window.XmasMusic = (function () {
     return ytFailed ? 'unavailable' : !ytReady ? 'waiting' : 'playing';
   }
 
-  return { setup: setup, play: play, stop: stop, pause: pause, resume: resume, duck: duck, setLoop: setLoop, active: active, status: status, TRACKS: TRACKS };
+  return { setup: setup, play: play, stop: stop, pause: pause, resume: resume, duck: duck, setLoop: setLoop, active: active, status: status, TRACKS: TRACKS, CREDITS: CREDITS };
 })();

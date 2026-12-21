@@ -636,8 +636,7 @@ window.XmasCeremony = (function () {
     html += sec('Crew', '', [
       ['Directed by', 'Santa Claus'], ['Scores audited by', 'Rudolph'], ['Bell ringing', 'The Elves’ Union'],
       ['Peach polishing', 'Mrs Claus'], ['Fireworks', 'North Pole Fire Brigade'], ['Catering', 'Mulled wine & mince pies']
-    ].concat(M.TRACKS.opening.credit ? [['Opening song', M.TRACKS.opening.credit]] : [])
-      .concat(M.TRACKS.closing.credit ? [['Closing song', M.TRACKS.closing.credit]] : [])
+    ].concat((M.CREDITS || []).map(function (c, i) { return [i ? '' : 'Music', c]; }))
       .map(function (x) { return row(x[0], x[1]); }).join(''));
     html += '<p class="disc">No bells or peaches were harmed in the making of this ceremony.</p>';
     html += '<div class="the-end"><div class="ct">The end</div><div class="cs">See you next Christmas</div><div class="btns"><button type="button" data-act="replay">Watch again</button>' +
