@@ -11,7 +11,7 @@ An animated awards ceremony for the Christmas Scorecard. It reads the same live 
 
 **Music.** The opening song plays from the start through the BB and BT trophies, then fades into the closing song from the jurors' awards to the end of the credits. The drum rolls and cymbals are synthesized on top, and the song dips while the drums roll.
 
-Each song plays from an audio file if one is set, otherwise from YouTube (the same way as the scorecard's music). YouTube may play an ad before a video, and the page can't stop that. To play a song without YouTube, put an `.mp3` in `ceremony/music/` and set its `file` in `src/music.js`, for example `file: 'music/closing.mp3'`. If a song can't play at all, the show uses its own synthesized fanfare and Jingle Bells instead.
+The songs are `music/opening.mp3` and `music/closing.mp3`, set in `src/music.js`. To change a song, replace the file (keep it under about 4 MB so it loads quickly on phones). A song can also come from YouTube instead (set its `youtube` id and leave `file` empty), but YouTube may play an ad first. If a song can't play at all, the show uses its own synthesized fanfare and Jingle Bells instead.
 
 The boobies and booties are drawn as golden bells (the scorecard's own 🔔🔔) and peaches, so the page is safe to open anywhere.
 
@@ -54,7 +54,8 @@ src/demo-data.js   scorecard settings (voters, days, rules, categories) + made-u
 src/ceremony.js    the show: scenes, reels, podiums, credits, locked screen, controls
 src/fx.js          canvas effects: snow, fireworks, flying bells and peaches, confetti, champagne
 src/audio.js       synthesized sound effects (and fallback music)
-src/music.js       the two songs: audio file or YouTube video for each, volume
+src/music.js       the two songs (files in music/), volume, music credit
+music/             opening.mp3 and closing.mp3
 src/art.js         SVG artwork: bells, peach, trophy, crown, juror figure, icons
 src/styles.css     theatre styling
 src/main.js        boot: loads the votes, shows the locked screen or the show, re-checks every 30 s
